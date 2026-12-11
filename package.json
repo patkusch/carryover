@@ -6,6 +6,7 @@
   "homepage": "https://github.com/patkusch/carryover#readme",
   "bugs": { "url": "https://github.com/patkusch/carryover/issues" },
   "description": "Checks that every number, date, amount and name in a text survives translation.",
+  "keywords": ["translation", "localization", "fact-checking", "quality-assurance"],
   "type": "module",
   "bin": { "carryover": "bin/carryover.js" },
   "scripts": {
