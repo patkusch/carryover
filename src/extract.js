@@ -97,7 +97,7 @@ export function extract(text, { lang, names = false } = {}) {
 
   const scaled = (n, w) => String(Number(canonicalNumber(n, lang)) * SCALE_VALUE(w));
   take(new RegExp(`(${CUR})\\s?(${NUM})\\s?(${SCALE})(?![\\p{L}])`, 'giu'), (m) => ({ kind: 'money', keys: [`${currencyCode(m[1])}:${scaled(m[2], m[3])}`] }));
-  take(new RegExp(`${BEFORE}(${NUM})\\s?(${SCALE})\\s?(${CUR})(?![\\p{L}])`, 'giu'), (m) => ({ kind: 'money', keys: [`${currencyCode(m[3])}:${scaled(m[1], m[2])}`] }));
+  take(new RegExp(`${BEFORE}(${NUM})\\s?(${SCALE})\\s?(?:d[ei]\\s|d['’])?(${CUR})(?![\\p{L}])`, 'giu'), (m) => ({ kind: 'money', keys: [`${currencyCode(m[3])}:${scaled(m[1], m[2])}`] }));
   take(new RegExp(`${BEFORE}(${NUM})\\s?(${SCALE})(?![\\p{L}])`, 'giu'), (m) => ({ kind: 'number', keys: [scaled(m[1], m[2])] }));
   take(new RegExp(`(${CUR})\\s?(${NUM})(?!\\d)`, 'giu'), (m) => ({ kind: 'money', keys: [`${currencyCode(m[1])}:${canonicalNumber(m[2], lang)}`] }));
   take(new RegExp(`${BEFORE}(${NUM})\\s?(${CUR})(?![\\p{L}])`, 'giu'), (m) => ({ kind: 'money', keys: [`${currencyCode(m[2])}:${canonicalNumber(m[1], lang)}`] }));

@@ -21,3 +21,11 @@ test('the word for thousand is read in each language', () => {
   clean('It cost 5 billion.', 'Costó 5 mil millones.', 'es');
   clean('It cost 5 billion.', 'Custou 5 mil milhões.', 'pt');
 });
+
+test('a small word between the million and the currency does not hide the amount', () => {
+  clean('It cost 5 million euros.', 'Costó 5 millones de euros.', 'es');
+  clean('It cost 5 million euros.', 'Il a coûté 5 millions d’euros.', 'fr');
+  clean('It cost 5 million euros.', 'È costato 5 milioni di euro.', 'it');
+  caught('It cost 5 million euros.', 'Costó 6 millones de euros.', 'es');
+  caught('It cost 5 million euros.', 'Costó 5 millones de dólares.', 'es');
+});

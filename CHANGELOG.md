@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - "5 miljoen", "5 miljard" (Dutch) and "5 miliardi" (Italian) were read as 5, which gave a false alarm.
 - "5 mil", "5 Tausend", "5 mille", "5 mila" and "5 duizend" now match "5 thousand". They were read as 5. Portuguese "mil milhões" is read as a billion.
+- "5 millones de euros", "5 millions d’euros" and "5 milioni di euro" now match "5 million euros". They gave a false alarm.
 
 ## [0.1.0] - 2026-10-06
 
