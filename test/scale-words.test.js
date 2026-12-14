@@ -38,3 +38,10 @@ test('a decimal number of millions matches the same number written out', () => {
     clean(`It cost ${tenths} million.`, `Es kostete ${i * 100000}.`, 'de');
   }
 });
+
+test('a Swiss amount is read with a straight or a curly apostrophe', () => {
+  clean('It cost CHF 1,234.50.', "Es kostete CHF 1'234.50.", 'de');
+  clean('It cost CHF 1,234.50.', 'Es kostete CHF 1’234.50.', 'de');
+  clean('It cost CHF 1,234,567.', 'Es kostete CHF 1’234’567.', 'de');
+  caught('It cost CHF 1,234.50.', 'Es kostete CHF 1’324.50.', 'de');
+});

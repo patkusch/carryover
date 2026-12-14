@@ -8,7 +8,7 @@ const DECIMAL_COMMA = new Set(['de', 'fr', 'es', 'it', 'pt', 'nl', 'ru', 'pl', '
 const DECIMAL_DOT = new Set(['en', 'ja', 'zh', 'ko', 'he', 'th', 'hi']);
 
 // A number as written: optional minus, thousands groups, optional decimals.
-const NUM = String.raw`(?:[-−](?=\d))?(?:\d{1,3}(?:[  ',. ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)`;
+const NUM = String.raw`(?:[-−](?=\d))?(?:\d{1,3}(?:[  '’,. ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)`;
 const BEFORE = String.raw`(?<![\p{L}\d.,])`;
 const CUR = String.raw`(?:US\$|R\$|\$|€|£|¥|₹|₦|USD|EUR|GBP|CHF|JPY|CAD|AUD|CNY|INR|BRL|MXN|NGN|ZAR|SEK|NOK|DKK|PLN|euros?|dollars?|dólar(?:es)?)`;
 const CODE = { 'us$': 'USD', 'r$': 'BRL', $: 'USD', '€': 'EUR', '£': 'GBP', '¥': 'JPY', '₹': 'INR', '₦': 'NGN', euro: 'EUR', euros: 'EUR', dollar: 'USD', dollars: 'USD', dólar: 'USD', dólares: 'USD' };
@@ -28,7 +28,7 @@ const strip = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 export function canonicalNumber(raw, lang) {
   let s = raw.replace(/[−]/g, '-');
   const sign = s.startsWith('-') ? '-' : '';
-  s = s.replace(/^-/, '').replace(/[  ' ]/g, '');
+  s = s.replace(/^-/, '').replace(/[  '’ ]/g, '');
   const hasDot = s.includes('.'), hasComma = s.includes(',');
   const l = (lang || '').slice(0, 2).toLowerCase();
   const decimalChar = DECIMAL_COMMA.has(l) ? ',' : DECIMAL_DOT.has(l) ? '.' : null;

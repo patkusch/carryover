@@ -14,6 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - "5 mil", "5 Tausend", "5 mille", "5 mila" and "5 duizend" now match "5 thousand". They were read as 5. Portuguese "mil milhões" is read as a billion.
 - "5 millones de euros", "5 millions d’euros" and "5 milioni di euro" now match "5 million euros". They gave a false alarm.
 - Some decimal amounts, such as "16.4 million", did not match the same amount written out, because the computer's arithmetic was off by a hair.
+- Swiss amounts written with a curly apostrophe, such as CHF 1’234.50, were read as two numbers.
 
 ## [0.1.0] - 2026-10-06
 
