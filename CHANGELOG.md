@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Some decimal amounts, such as "16.4 million", did not match the same amount written out, because the computer's arithmetic was off by a hair.
 - Swiss amounts written with a curly apostrophe, such as CHF 1’234.50, were read as two numbers.
 - "Don’t" and "isn’t" typed with a curly apostrophe, as Word does, were not seen as a "not". A lost "not" could go unnoticed.
+- A `.tmx` file that uses single quotes gave "No segment pairs found", and codes such as `&#xA3;` (£) were not turned into the character.
 
 ## [0.1.0] - 2026-10-06
 

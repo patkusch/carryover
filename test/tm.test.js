@@ -37,3 +37,8 @@ test('a TSV file gives source and target from each tab-separated line', () => {
   assert.deepEqual(pairs[0], { source: 'Hello', target: 'Hallo', from: 'en', to: 'de' });
   assert.equal(pairs[1].target, 'Zahlen Sie 5 EUR');
 });
+
+test('a TMX file may use single quotes and character codes', () => {
+  const pairs = parseTmx("<tu><tuv xml:lang='en'><seg>It&#x27;s &#xA3;7</seg></tuv><tuv xml:lang='de'><seg>Es kostet &#163;7</seg></tuv></tu>", 'en', 'de');
+  assert.deepEqual(pairs.map((p) => [p.source, p.target]), [["It's £7", 'Es kostet £7']]);
+});
