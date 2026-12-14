@@ -12,3 +12,12 @@ test('Dutch and Italian words for million and billion are read', () => {
   clean('It cost 1 billion.', 'È costato 1 miliardo.', 'it');
   caught('It cost 5 billion.', 'Het kostte 5 miljoen.', 'nl');
 });
+
+test('the word for thousand is read in each language', () => {
+  for (const [to, text] of [['es', 'Tiene 5 mil usuarios.'], ['pt', 'Tem 5 mil utilizadores.'], ['de', 'Es hat 5 Tausend Nutzer.'], ['fr', 'Il y a 5 mille abonnés.'], ['it', 'Ha 5 mila utenti.'], ['nl', 'Er zijn 5 duizend gebruikers.']]) {
+    clean('It has 5 thousand users.', text, to);
+    caught('It has 5 million users.', text, to);
+  }
+  clean('It cost 5 billion.', 'Costó 5 mil millones.', 'es');
+  clean('It cost 5 billion.', 'Custou 5 mil milhões.', 'pt');
+});
