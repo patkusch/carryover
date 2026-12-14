@@ -18,6 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - "Don’t" and "isn’t" typed with a curly apostrophe, as Word does, were not seen as a "not". A lost "not" could go unnoticed.
 - A `.tmx` file that uses single quotes gave "No segment pairs found", and codes such as `&#xA3;` (£) were not turned into the character.
 - Files saved as UTF-16, which some translation tools and Windows programs do, could not be read. A pair of plain UTF-16 texts could be compared wrongly.
+- `--html` was silently ignored for a translation memory. It now writes the report, with a row per segment.
 
 ## [0.1.0] - 2026-10-06
 

@@ -165,3 +165,13 @@ test('files saved as UTF-16, as some translation tools do, are read', (t) => {
     assert.match(r.stdout, /Segment 1: Order 12 units\./);
   }
 });
+
+test('--html also writes a report for a translation memory, by segment', (t) => {
+  const dir = folder(t);
+  put(dir, 'm.tsv', GOOD + BAD);
+  const r = run(['m.tsv', '--from', 'en', '--to', 'de', '--html', 'out.html'], dir);
+  assert.equal(r.status, 1);
+  const page = readFileSync(join(dir, 'out.html'), 'utf8');
+  assert.match(page, /<td>Segment 2<\/td>/);
+  assert.match(page, /compared 2 segments one by one/);
+});

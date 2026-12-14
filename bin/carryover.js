@@ -60,6 +60,10 @@ if (memory) {
     if (r.issues.length) bad.push({ segment: n + 1, source: p.source, ...r });
   });
   const errors = bad.reduce((n, b) => n + b.errors, 0), warnings = bad.reduce((n, b) => n + b.warnings, 0);
+  if (opt.html) {
+    const issues = bad.flatMap((b) => b.issues.map((i) => ({ ...i, paragraph: b.segment })));
+    writeFileSync(opt.html, toHtml({ ok: errors === 0, errors, warnings, mode: 'paragraphs', units: pairs.length, issues }, { unit: 'Segment' }));
+  }
   if (opt.json) console.log(JSON.stringify({ ok: errors === 0, segments: pairs.length, errors, warnings, problems: bad }, null, 2));
   else {
     console.log(`${errors ? 'FAIL' : 'PASS'}  ${pairs.length} segments checked, ${errors} problem${errors === 1 ? '' : 's'}${warnings ? `, ${warnings} warning(s)` : ''}`);
