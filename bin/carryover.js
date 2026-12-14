@@ -16,6 +16,10 @@ const args = process.argv.slice(2);
 const opt = { files: [] };
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
+  if (['--html', '--from', '--to'].includes(a) && (args[i + 1] === undefined || args[i + 1].startsWith('--'))) {
+    console.error(`${a} needs a value. Try --help.`);
+    process.exit(2);
+  }
   if (a === '--help' || a === '-h') opt.help = true;
   else if (a === '--version') {
     console.log(`carryover ${JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version}`);
@@ -30,6 +34,9 @@ for (let i = 0; i < args.length; i++) {
   else if (a.startsWith('--')) { console.error(`Unknown option ${a}. Try --help.`); process.exit(2); }
   else opt.files.push(a);
 }
+const saveReport = (page) => {
+  try { writeFileSync(opt.html, page); } catch (e) { console.error(`Could not save the report: ${e.message}`); process.exit(2); }
+};
 const memory = opt.files.length === 1 && /\.(tmx|tsv)$/i.test(opt.files[0]);
 if (opt.help || (opt.files.length !== 2 && !memory)) {
   console.log(`carryover: did every number, date, amount and name survive the translation?
@@ -62,7 +69,7 @@ if (memory) {
   const errors = bad.reduce((n, b) => n + b.errors, 0), warnings = bad.reduce((n, b) => n + b.warnings, 0);
   if (opt.html) {
     const issues = bad.flatMap((b) => b.issues.map((i) => ({ ...i, paragraph: b.segment })));
-    writeFileSync(opt.html, toHtml({ ok: errors === 0, errors, warnings, mode: 'paragraphs', units: pairs.length, issues }, { unit: 'Segment' }));
+    saveReport(toHtml({ ok: errors === 0, errors, warnings, mode: 'paragraphs', units: pairs.length, issues }, { unit: 'Segment' }));
   }
   if (opt.json) console.log(JSON.stringify({ ok: errors === 0, segments: pairs.length, errors, warnings, problems: bad }, null, 2));
   else {
@@ -81,7 +88,7 @@ try {
   console.error(`Could not read the files: ${e.message}`);
   process.exit(2);
 }
-if (opt.html) writeFileSync(opt.html, toHtml(result));
+if (opt.html) saveReport(toHtml(result));
 if (opt.json) console.log(JSON.stringify(result, null, 2));
 else {
   console.log(result.ok ? `PASS  nothing lost or changed${result.warnings ? `, ${result.warnings} warning(s)` : ''}` : `FAIL  ${result.errors} problem${result.errors === 1 ? '' : 's'} found`);

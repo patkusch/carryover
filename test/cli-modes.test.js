@@ -175,3 +175,24 @@ test('--html also writes a report for a translation memory, by segment', (t) => 
   assert.match(page, /<td>Segment 2<\/td>/);
   assert.match(page, /compared 2 segments one by one/);
 });
+
+test('an option with its value missing is refused, not ignored', (t) => {
+  const dir = folder(t);
+  put(dir, 'a.txt', 'Order 12 units.');
+  for (const args of [['a.txt', 'a.txt', '--html'], ['a.txt', 'a.txt', '--from', '--names']]) {
+    const r = run(args, dir);
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, /needs a value\. Try --help\./);
+  }
+});
+
+test('a report that cannot be saved exits with 2, not 1, which means "something was lost"', (t) => {
+  const dir = folder(t);
+  put(dir, 'a.txt', 'Order 12 units.');
+  put(dir, 'm.tsv', GOOD);
+  for (const files of [['a.txt', 'a.txt'], ['m.tsv']]) {
+    const r = run([...files, '--html', 'no-such-folder/out.html'], dir);
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, /^Could not save the report: /);
+  }
+});
