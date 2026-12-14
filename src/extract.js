@@ -15,8 +15,8 @@ const CODE = { 'us$': 'USD', 'r$': 'BRL', $: 'USD', '€': 'EUR', '£': 'GBP', '
 const currencyCode = (c) => CODE[c.toLowerCase()] || c.toUpperCase();
 
 // "5 million" and "5 Mio." must be the same amount, and "5 billion" must not be.
-const SCALE = String.raw`(?:millions?|Millionen?|millón|millones|milhão|milhões|milione|milioni|Mio\.?|Mill\.?|milliards?|Milliarden?|Mrd\.?|billions?|bilhão|bilhões|thousand|mil millones)`;
-const SCALE_VALUE = (w) => { const x = w.toLowerCase().replace(/\.$/, ''); return /^(mil millones|milliards?|milliarden?|mrd|billions?|bilh)/.test(x) ? 1e9 : /^thousand/.test(x) ? 1e3 : 1e6; };
+const SCALE = String.raw`(?:millions?|Millionen?|millón|millones|milhão|milhões|milione|milioni|Mio\.?|Mill\.?|miljoen|milliards?|Milliarden?|miljard|miliardo|miliardi|Mrd\.?|billions?|bilhão|bilhões|thousand|mil millones)`;
+const SCALE_VALUE = (w) => { const x = w.toLowerCase().replace(/\.$/, ''); return /^(mil millones|milliards?|milliarden?|miljard|miliard|mrd|billions?|bilh)/.test(x) ? 1e9 : /^thousand/.test(x) ? 1e3 : 1e6; };
 
 const SUFFIXES = ['GmbH', 'AG', 'KG', 'UG', 'e\\.K\\.', 'Ltd\\.?', 'Limited', 'LLC', 'LLP', 'Inc\\.?', 'Corp\\.?', 'PLC', 'S\\.A\\.S\\.', 'S\\.A\\.', 'S\\.L\\.', 'SARL', 'S\\.r\\.l\\.', 'SRL', 'B\\.V\\.', 'N\\.V\\.', 'Pty', 'Ltda\\.?', 'SpA', 'S\\.p\\.A\\.', 'A\\/S']
   .sort((a, b) => b.length - a.length);
