@@ -29,3 +29,12 @@ test('a small word between the million and the currency does not hide the amount
   caught('It cost 5 million euros.', 'Costó 6 millones de euros.', 'es');
   caught('It cost 5 million euros.', 'Costó 5 millones de dólares.', 'es');
 });
+
+test('a decimal number of millions matches the same number written out', () => {
+  clean('It cost 16.4 million.', 'Es kostete 16.400.000.', 'de');
+  clean('It cost 1.005 million.', 'Es kostete 1.005.000.', 'de');
+  for (let i = 1; i < 1000; i++) {
+    const tenths = `${Math.floor(i / 10)}.${i % 10}`;
+    clean(`It cost ${tenths} million.`, `Es kostete ${i * 100000}.`, 'de');
+  }
+});

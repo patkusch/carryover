@@ -95,7 +95,7 @@ export function extract(text, { lang, names = false } = {}) {
     return { kind: 'entity', keys: [strip(words.join(' ')) + ' ' + strip(m[2]).replace(/[.\s/]/g, '')] };
   });
 
-  const scaled = (n, w) => String(Number(canonicalNumber(n, lang)) * SCALE_VALUE(w));
+  const scaled = (n, w) => String(Number((Number(canonicalNumber(n, lang)) * SCALE_VALUE(w)).toPrecision(15)));
   take(new RegExp(`(${CUR})\\s?(${NUM})\\s?(${SCALE})(?![\\p{L}])`, 'giu'), (m) => ({ kind: 'money', keys: [`${currencyCode(m[1])}:${scaled(m[2], m[3])}`] }));
   take(new RegExp(`${BEFORE}(${NUM})\\s?(${SCALE})\\s?(?:d[ei]\\s|d['’])?(${CUR})(?![\\p{L}])`, 'giu'), (m) => ({ kind: 'money', keys: [`${currencyCode(m[3])}:${scaled(m[1], m[2])}`] }));
   take(new RegExp(`${BEFORE}(${NUM})\\s?(${SCALE})(?![\\p{L}])`, 'giu'), (m) => ({ kind: 'number', keys: [scaled(m[1], m[2])] }));
