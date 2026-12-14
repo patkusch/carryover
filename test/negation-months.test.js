@@ -47,3 +47,8 @@ test('a longer month name is tried before its short form', () => {
   assert.ok(names.indexOf('septiembre') < names.indexOf('sep'));
   assert.ok(names.indexOf('january') < names.indexOf('jan'));
 });
+
+test('a short form such as "don’t" is a negation with a straight or a curly apostrophe', () => {
+  assert.equal(hasNegation("It doesn't work", 'en'), true);
+  assert.equal(hasNegation('It doesn’t work', 'en'), true);
+});

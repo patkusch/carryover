@@ -1,7 +1,7 @@
 // A dropped "not" changes the meaning and leaves every number intact, so look for it separately.
 // Only a warning: it says "check this", never "this is wrong". Needs the language to be known.
 const WORDS = {
-  en: /\b(?:not|no|never|none|neither|nor|without|cannot|\w+n't)\b/i,
+  en: /\b(?:not|no|never|none|neither|nor|without|cannot|\w+n['’]t)\b/i,
   de: /\b(?:nicht|kein\w*|nie|niemals|ohne|nichts|weder)\b/i,
   fr: /\b(?:pas|jamais|sans|aucun\w*|rien|non)\b/i,
   es: /\b(?:no|nunca|jamás|sin|ningún|ninguna?o?|nada|ni)\b/i,
