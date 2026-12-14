@@ -5,6 +5,13 @@ import { writeFileSync } from 'node:fs';
 import { toHtml } from '../src/html.js';
 import { parseTmx, parseTsv } from '../src/tm.js';
 
+// Some translation tools and Windows programs save text as UTF-16. The first two bytes say so.
+const readText = (file) => {
+  const bytes = readFileSync(file);
+  const kind = bytes[0] === 0xff && bytes[1] === 0xfe ? 'utf-16le' : bytes[0] === 0xfe && bytes[1] === 0xff ? 'utf-16be' : 'utf-8';
+  return new TextDecoder(kind).decode(bytes);
+};
+
 const args = process.argv.slice(2);
 const opt = { files: [] };
 for (let i = 0; i < args.length; i++) {
@@ -43,7 +50,7 @@ let result;
 if (memory) {
   let pairs;
   try {
-    const raw = readFileSync(opt.files[0], 'utf8');
+    const raw = readText(opt.files[0]);
     pairs = /\.tmx$/i.test(opt.files[0]) ? parseTmx(raw, opt.from, opt.to) : parseTsv(raw, opt.from, opt.to);
   } catch (e) { console.error(`Could not read the file: ${e.message}`); process.exit(2); }
   if (!pairs.length) { console.error('No segment pairs found. For .tmx say which languages with --from and --to; for .tsv put the source and the translation on each line, separated by a tab.'); process.exit(2); }
@@ -64,7 +71,7 @@ if (memory) {
   process.exit(errors ? 1 : 0);
 }
 try {
-  const [s, t] = opt.files.map((f) => readFileSync(f, 'utf8'));
+  const [s, t] = opt.files.map(readText);
   result = check(s, t, { sourceLang: opt.from, targetLang: opt.to, names: opt.names, whole: opt.whole });
 } catch (e) {
   console.error(`Could not read the files: ${e.message}`);

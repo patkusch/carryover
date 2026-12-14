@@ -153,3 +153,15 @@ test('describe() words each kind of problem in plain language', () => {
   assert.equal(describe({ type: 'negation', source: 'says not', target: 'does not' }), 'Possible lost or added "not": the original says not, the translation does not. Check the meaning');
   assert.equal(describe({ type: 'name', label: 'name', source: 'Berlin' }), 'Name not found in the translation (it may have been translated): "Berlin"');
 });
+
+test('files saved as UTF-16, as some translation tools do, are read', (t) => {
+  const dir = folder(t);
+  const le = Buffer.from('\ufeff' + BAD, 'utf16le');
+  writeFileSync(join(dir, 'le.tsv'), le);
+  writeFileSync(join(dir, 'be.tsv'), Buffer.from(le).swap16());
+  for (const name of ['le.tsv', 'be.tsv']) {
+    const r = run([name, '--from', 'en', '--to', 'de'], dir);
+    assert.equal(r.status, 1, name);
+    assert.match(r.stdout, /Segment 1: Order 12 units\./);
+  }
+});
